@@ -1,0 +1,42 @@
+name: Publish to the app store
+
+# Runs when a GitHub release (tag vX.Y.Z) is published.
+# Secrets in the "release" environment: APP_PRIVATE_KEY, APP_PUBLIC_CRT, APPSTORE_TOKEN.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and sign
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APP_PUBLIC_CRT: ${{ secrets.APP_PUBLIC_CRT }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          umask 077
+          printf '%s\n' "$APP_PRIVATE_KEY" > "$RUNNER_TEMP/goto_path.key"
+          printf '%s\n' "$APP_PUBLIC_CRT" > "$RUNNER_TEMP/goto_path.crt"
+          EXPECT_VERSION="${TAG#v}" bash scripts/build_release.sh --key "$RUNNER_TEMP/goto_path.key" --cert "$RUNNER_TEMP/goto_path.crt"
+          rm -f "$RUNNER_TEMP/goto_path.key" "$RUNNER_TEMP/goto_path.crt"
+      - name: Attach archive to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" build/goto_path.tar.gz
+      - name: Push to the app store
+        uses: R0Wi/nextcloud-appstore-push-action@ad2020a77eb694e8fe145d2ebd6bc21c246240fd # v1.0.5
+        with:
+          app_name: goto_path
+          appstore_token: ${{ secrets.APPSTORE_TOKEN }}
+          download_url: https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/goto_path.tar.gz
+          app_private_key: ${{ secrets.APP_PRIVATE_KEY }}

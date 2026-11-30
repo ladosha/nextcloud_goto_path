@@ -1,0 +1,13 @@
+#goto-path-settings .goto-path-settings__row {
+	margin-top: 12px;
+}
+
+#goto-path-settings .goto-path-settings__hint {
+	margin-top: 4px;
+	padding-inline-start: 28px;
+}
+
+#goto-path-settings .goto-path-settings__status {
+	min-height: 1.5em;
+	color: var(--color-text-maxcontrast);
+}

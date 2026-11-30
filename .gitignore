@@ -1,0 +1,36 @@
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (test scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (if a build step is ever added)
+node_modules/
+
+# Build / deploy artifacts
+*.tgz
+*.tar.gz
+*.zip
+build/
+dist/
+
+# Local test environment: Docker admin password and Playwright output
+tests/.admin_pw
+tests/results/
+
+# Local secrets
+.env
+.env.*
+
+# App signing key and certificate
+*.key
+*.csr
+*.crt
