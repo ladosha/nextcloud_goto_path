@@ -30,7 +30,7 @@ Compatibility: Nextcloud 28 to 35.
 Nothing is sent to third parties. The script uses WebDAV `PROPFIND` requests to your own Nextcloud with the user's session and request token, so the normal permissions apply. Folder names are rendered as text, never as HTML.
 The only server endpoint saves the current user's own setting (logged-in, CSRF-checked). That setting is the only data stored; it is removed when the app is disabled or uninstalled.
 
-Please report bugs on the [issue tracker](https://github.com/ladosha/nextcloud_goto_path/issues).
+Please report bugs on the [issue tracker](https://github.com/ladosha/nextcloud_goto_path/issues). For support or to report a security issue privately, write to [hello@vladmas.com](mailto:hello@vladmas.com).
 
 ## Development
 
@@ -49,7 +49,7 @@ If you find this app useful, you can [support it on Ko-fi](https://ko-fi.com/vla
 
 ## Maintainers
 
-* Vladislav Dashtu
+* Vladislav Dashtu ([hello@vladmas.com](mailto:hello@vladmas.com))
 
 ## License
 
