@@ -32,8 +32,8 @@ Support: [hello@vladmas.com](mailto:hello@vladmas.com) | [Project page](https://
 	<website>https://vladmas.com/projects/nextcloud-goto-path</website>
 	<bugs>https://github.com/ladosha/nextcloud_goto_path/issues</bugs>
 	<repository type="git">https://github.com/ladosha/nextcloud_goto_path.git</repository>
-	<screenshot>https://raw.githubusercontent.com/ladosha/nextcloud_goto_path/main/docs/screenshot-suggestions.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/ladosha/nextcloud_goto_path/main/docs/screenshot-settings.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/ladosha/nextcloud_goto_path/master/docs/screenshot-suggestions.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/ladosha/nextcloud_goto_path/master/docs/screenshot-settings.png</screenshot>
 	<donation title="Support on Ko-fi" type="other">https://ko-fi.com/vladmas</donation>
 	<dependencies>
 		<nextcloud min-version="28" max-version="35"/>
