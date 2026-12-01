@@ -17,3 +17,8 @@ First release on the Nextcloud app store.
 - Case-insensitive lookup, and paths to files (the folder opens with the file selected)
 - Optional lookup inside each top-level folder, as a personal setting
 - Stored user preferences are removed when the app is uninstalled or disabled
+
+## 1.1.4 - 2026-12-01
+
+### Fixed
+- Screenshots on the app store page
