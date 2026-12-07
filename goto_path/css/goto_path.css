@@ -78,6 +78,25 @@
 	display: none;
 }
 
+.goto-path__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Live region for screen readers (counts, errors); not shown. */
+.goto-path__status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 .goto-path__item {
 	display: flex;
 	align-items: baseline;

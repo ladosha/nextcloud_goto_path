@@ -13,6 +13,10 @@ if ! docker inspect -f '{{range .Mounts}}{{.Destination}} {{end}}' "$NAME" | gre
 	docker cp "$APP_DIR" "$NAME:/var/www/html/custom_apps/goto_path"
 	docker exec "$NAME" chown -R www-data:www-data /var/www/html/custom_apps/goto_path
 fi
+# Routes are cached in APCu per app version; a graceful restart drops that cache so new routes work
+# without bumping the version.
+docker exec "$NAME" apache2ctl -k graceful >/dev/null 2>&1 || true
+sleep 2
 
 docker cp "$(cd "$HERE" && pwd -W 2>/dev/null || pwd)/seed_folders.sh" "$NAME:/tmp/seed_folders.sh"
 docker exec -u www-data "$NAME" bash /tmp/seed_folders.sh

@@ -24,6 +24,8 @@ jobs:
         run: find goto_path -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: JavaScript syntax
         run: for f in goto_path/js/*.js; do node --check "$f"; done
+      - name: JavaScript unit tests
+        run: node --test tests/unit/*.test.js
       - name: Validate info.xml
         run: |
           sudo apt-get update -q && sudo apt-get install -qy libxml2-utils

@@ -21,6 +21,9 @@ class Personal implements ISettings {
 		$user = $this->userSession->getUser();
 		return new TemplateResponse(Application::APP_ID, 'personal', [
 			'searchRootFolders' => $user === null || Application::isSearchRootFoldersEnabled($this->config, $user->getUID()),
+			'shortcut' => $user === null ? Application::DEFAULT_SHORTCUT : Application::getShortcut($this->config, $user->getUID()),
+			'defaultShortcut' => Application::DEFAULT_SHORTCUT,
+			'sort' => $user === null ? Application::SORT_ALPHA : Application::getSort($this->config, $user->getUID()),
 		], '');
 	}
 

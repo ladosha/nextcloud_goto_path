@@ -30,4 +30,5 @@ docker exec "$NAME" chown -R www-data:www-data /var/www/html/custom_apps/goto_pa
 occ app:enable goto_path
 
 "$(dirname "$0")/seed.sh" "$NAME"
+"$(dirname "$0")/seed_sharing.sh" "$NAME" "$PW"
 echo "READY $NAME http://localhost:$PORT"

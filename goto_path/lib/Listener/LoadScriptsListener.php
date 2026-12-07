@@ -31,7 +31,19 @@ class LoadScriptsListener implements IEventListener {
 			Application::KEY_SEARCH_ROOT_FOLDERS,
 			$user === null || Application::isSearchRootFoldersEnabled($this->config, $user->getUID()),
 		);
+		$this->initialState->provideInitialState(
+			Application::KEY_SHORTCUT,
+			$user === null ? Application::DEFAULT_SHORTCUT : Application::getShortcut($this->config, $user->getUID()),
+		);
+		$this->initialState->provideInitialState(
+			Application::KEY_SORT,
+			$user === null ? Application::SORT_ALPHA : Application::getSort($this->config, $user->getUID()),
+		);
+		$this->initialState->provideInitialState(Application::KEY_MAPPINGS, Application::getMappings($this->config));
 		Util::addStyle(Application::APP_ID, 'goto_path');
+		Util::addScript(Application::APP_ID, 'core', 'files');
+		Util::addScript(Application::APP_ID, 'mappings', 'files');
+		Util::addScript(Application::APP_ID, 'shortcut', 'files');
 		Util::addScript(Application::APP_ID, 'goto_path', 'files');
 	}
 }

@@ -4,22 +4,29 @@
 	<id>goto_path</id>
 	<name>Go to Path</name>
 	<summary>Turn the Files breadcrumb into an editable address bar with path autocompletion</summary>
-	<description><![CDATA[Click the pencil next to the breadcrumbs in Files (or the empty part of the bar) to turn
-it into a text field. Paste or type a path such as `Documents/Work/Projects` (Windows backslashes
+	<description><![CDATA[Click the pencil next to the breadcrumbs in Files (or the empty part of the bar), or press
+Ctrl+G, to turn it into a text field. Paste or type a path such as `Documents/Work/Projects` (Windows backslashes
 are converted to forward slashes automatically) and press Enter to jump straight to that folder.
 
 * Up to 10 folder suggestions while you type (Tab completes, arrow keys select, Esc cancels)
-* Case-insensitive fallback for pasted paths (`documents\work` finds `Documents/Work`)
+* Case- and accent-insensitive fallback for pasted paths (`documents\work` finds `Documents/Work`,
+  `resume` finds `Résumé`)
+* Recently opened folders when the field is empty, and optionally most-used folders first
 * Windows drive letters are ignored (`X:\Documents` opens `Documents`)
+* Admins can map path prefixes to Nextcloud folders (Administration > Go to Path), e.g. the
+  desktop sync folder, an old file server (`\\fileserver\projects`) or a drive mapped to a team folder
 * Paths that do not start at the root are also looked up inside each top-level folder
   (can be switched off in Personal settings > Go to Path)
-* Accepts `./` and `../` relative to the current folder, quoted paths and pasted Files URLs
+* Accepts `./` and `../` relative to the current folder, quoted paths, pasted Files URLs,
+  `/f/<id>` links and your own share links
 * If the path points to a file, its folder is opened with the file highlighted
+* Keyboard shortcut Ctrl+G (Cmd+G on macOS) opens the field; choose another one or turn it off
+  in Personal settings > Go to Path
 
 Lookups go through the user's own WebDAV session, so the normal Nextcloud permissions apply.
 
 Support: [hello@vladmas.com](mailto:hello@vladmas.com) | [Project page](https://vladmas.com/projects/nextcloud-goto-path) | If you find this app useful, you can [support it on Ko-fi](https://ko-fi.com/vladmas).]]></description>
-	<version>1.1.4</version>
+	<version>1.2.0</version>
 	<licence>agpl</licence>
 	<author mail="hello@vladmas.com">Vladislav Dashtu</author>
 	<namespace>GotoPath</namespace>
@@ -44,6 +51,8 @@ Support: [hello@vladmas.com](mailto:hello@vladmas.com) | [Project page](https://
 		</uninstall>
 	</repair-steps>
 	<settings>
+		<admin>OCA\GotoPath\Settings\Admin</admin>
+		<admin-section>OCA\GotoPath\Settings\AdminSection</admin-section>
 		<personal>OCA\GotoPath\Settings\Personal</personal>
 		<personal-section>OCA\GotoPath\Settings\PersonalSection</personal-section>
 	</settings>

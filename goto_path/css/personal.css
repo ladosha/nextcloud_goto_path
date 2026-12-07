@@ -7,7 +7,82 @@
 	padding-inline-start: 28px;
 }
 
+#goto-path-settings [hidden] {
+	display: none;
+}
+
 #goto-path-settings .goto-path-settings__status {
 	min-height: 1.5em;
 	color: var(--color-text-maxcontrast);
+}
+
+#goto-path-settings h3 {
+	margin: 28px 0 4px;
+	font-size: 1.1em;
+	font-weight: bold;
+}
+
+#goto-path-settings .goto-path-settings__shortcut {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+#goto-path-settings .goto-path-settings__recorder {
+	width: 220px;
+	margin: 0;
+	text-align: center;
+	cursor: pointer;
+	font-family: var(--font-face-monospace, monospace);
+}
+
+#goto-path-settings .goto-path-settings__recorder.goto-path-settings__recorder--recording {
+	border-color: var(--color-primary-element, var(--color-primary));
+	color: var(--color-text-maxcontrast);
+	cursor: text;
+}
+
+#goto-path-settings .goto-path-settings__status--warning {
+	color: var(--color-warning-text, var(--color-warning));
+}
+
+#goto-path-settings .goto-path-settings__status--error {
+	color: var(--color-error-text, var(--color-error));
+}
+
+#goto-path-settings .goto-path-settings__inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+#goto-path-settings .goto-path-settings__inline select {
+	margin: 0;
+	min-width: 260px;
+}
+
+#goto-path-settings .goto-path-admin__rules {
+	display: block;
+	width: min(100%, 720px);
+	margin: 12px 0 8px;
+	font-family: var(--font-face-monospace, monospace);
+	white-space: pre;
+}
+
+#goto-path-settings .goto-path-admin__example {
+	margin: 8px 0;
+	padding: 8px 12px;
+	width: fit-content;
+	border-radius: var(--border-radius, 4px);
+	background: var(--color-background-dark);
+	font-family: var(--font-face-monospace, monospace);
+}
+
+#goto-path-settings .goto-path-admin__try {
+	width: min(100%, 480px);
+	margin: 0;
+	font-family: var(--font-face-monospace, monospace);
 }

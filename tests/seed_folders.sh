@@ -21,3 +21,5 @@ mkdir -p "$S/Q&A #1 (50% off)+/Sub" \
 # Nextcloud only accepts composed (NFC) names on disk; the test pastes the decomposed form (macOS clipboard).
 rm -rf "$S/Cafe"$'\xcc\x81'" NFD"
 mkdir -p "$S/Café/Menü"
+# Accent-insensitive lookup: "resume" finds "Résumé".
+mkdir -p "$D/Documents/Résumé/2026"

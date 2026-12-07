@@ -20,10 +20,11 @@ class Uninstall implements IRepairStep {
 	}
 
 	public function getName(): string {
-		return 'Remove Go to Path user preferences';
+		return 'Remove Go to Path preferences';
 	}
 
 	public function run(IOutput $output): void {
 		$this->config->deleteAppFromAllUsers(Application::APP_ID);
+		$this->config->deleteAppValue(Application::APP_ID, Application::KEY_MAPPINGS);
 	}
 }
